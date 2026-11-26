@@ -1,0 +1,214 @@
+[
+  {
+    "year": 2016,
+    "source_url": "https://www.skolporten.se/app/uploads/2015/04/L%C3%A4s%C3%A5rstider-15_16.pdf",
+    "pdf_sha256": "44f6c9e0cb9ef1c49b32120b48e4008092e634b495dc7021beae3f5821a45505",
+    "printed_first_page": "                                                                                                                                      Gundskolans\t\r  läsårstider\t\r  2015/2016\n\n\n\n\n     Datum: 2015-04-23\n     Grundskolans läsårstider 2015/2016\n\n     Här finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun. Skolporten\n     samlar och publicerar läsårstiderna årligen i slutet av februari/början på mars. Vi uppdaterar efter hand med\n     uppgifter från kommuner som än",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                   18-aug                   44           22-dec            11-jan                     8                   12            14-jun"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Göteborg                         17-18-aug                   44     18-21-dec            12-jan                     7                   13            15-jun"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2017,
+    "source_url": "https://www.skolporten.se/app/uploads/2016/11/lasarstider-16-17.pdf",
+    "pdf_sha256": "66fe252d8eb9a6bb2258abd2278ffcd0034b992c0d88b7faf27eaa97cc5ae003",
+    "printed_first_page": "                                                                                                                            Grundskolans läsårstider 2016/2017\n\n\n\n\n\nPublicerad: 2016-04-07\nSenast uppdaterad 2016-11-24\nGrundskolans läsårstider 2016/2017\n\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun.\nSkolporten samlar och publicerar läsårstiderna årligen i slutet av februari/början på mars. Vi uppdaterar\nefter hand med uppgifter från kommuner som ännu i",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                               2016-08-22 Vecka 44        2016-12-22    2017-01-09 Vecka 8       Vecka 15        2017-06-09"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Göteborg"
+      }
+    },
+    "fallback": {
+      "url": "https://vasaskolan.net/wp/wp-content/uploads/2016/08/Information-l%C3%A4s%C3%A5rsstarten-16-17.pdf",
+      "scope": "Vasaskolan, independent compulsory school in Göteborg",
+      "evidence": "17-02-13 — 17-02-17 (Sportlov)"
+    }
+  },
+  {
+    "year": 2018,
+    "source_url": "https://www.skolporten.se/app/uploads/2017/05/lasarstider-17-18.pdf",
+    "pdf_sha256": "875c654dba3a3a44ef6c3c912b04912178be7a7949ac5c5f11ed362f80b5249c",
+    "printed_first_page": "                                                                                                                                Grundskolans\tläsårstider\t2017/2018\n\n\n\n\n\nPublicerad: 2017-03-03\nSenast uppdaterad 2017-05-05\nGrundskolans läsårstider 2017/2018\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun. Skolporten\nsamlar och publicerar läsårstiderna årligen i slutet av februari/början på mars. Vi uppdaterar efter hand\nmed uppgifter från kommuner som änn",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                17-08-16               44        17-12-22       18-01-10                   8               13        18-06-15"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Göteborg                           17-08-17               44        17-12-21       18-01-09                   7               14        18-06-14"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2019,
+    "source_url": "https://www.skolporten.se/app/uploads/2018/12/lasarstider-18-19.pdf",
+    "pdf_sha256": "e03a21900366bea017ff54ff0b7337d348705130cb73aff7dff68ac6c8dfa3d1",
+    "printed_first_page": "                                                                                                                                Grundskolans\tläsårstider\t2018/2019\n\n\n\n\nPublicerad: 2018-03-05\nSenast uppdaterad 2018-12-17\nGrundskolans läsårstider 2018/2019\n\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun. Skolporten samlar och\npublicerar läsårstiderna årligen i slutet av februari/början på ma  rs. Vi uppdaterar efter hand med uppgifter från\nkommuner som ä",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                16-aug.             44          21-dec.          09-jan.                      8              16          14-juni"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Göteborg*                           20-aug.             44          21-dec.          8-9 jan                      7              16          13-juni"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2020,
+    "source_url": "https://www.skolporten.se/app/uploads/2019/06/lasarstider-19-20.pdf",
+    "pdf_sha256": "a7b53797134e4c8dbea59b4e97f7551ca702181d38f97d2a112ce35068f60bb4",
+    "printed_first_page": "                                                                                                                 Grundskolans läsårsti der 2019/ 2020\n\n\n\n\nPu b  li  ce r a d :    2  019 -01-11\nSenast uppdaterad 2019-06-25\nGru n dsk o lan s läsårstider 2 01 9/2 02 0\n\n\nHär finner du en detaljerad s ammans tällning av  grunds k olans  läs års tider per län oc h k ommun. Sk olporten s amlar\noc h public er ar  läs år s tider na år ligen. Vi uppdater ar  efter  hand med uppgifter  fr ån k ommuner  s o",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                              15- aug.              44         20- dec .          09- jan.               8             15          11- juni"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Göteborg                            20- aug.              44         20- dec .          08- jan.                7            15           12- juni"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2021,
+    "source_url": "https://www.skolporten.se/app/uploads/2021/02/lasarstider-20-21.pdf",
+    "pdf_sha256": "7ed5d29f183e497bc39e7ac928485c352bde1429e4b3a3ebaed164f9ffd68041",
+    "printed_first_page": "                                                                                                                  Publicerad: 2020-02-24\n\n                                                                                                                 Uppdaterad: 2020-06-30\n\nGrundskolans läsårstider 2020/2021\n\nHär ﬁnner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun. Skolporten samlar och\npublicerar läsårstiderna årligen. Vi uppdaterar efter hand med uppgifter frå",
+    "city_rows": {
+      "Malmö": {
+        "page": 3,
+        "row": "Malmö                         17 aug.              44        22 dec.         11 jan.                8             13         11 juni"
+      },
+      "Göteborg": {
+        "page": 4,
+        "row": "Göteborg"
+      }
+    },
+    "fallback": {
+      "url": "https://isgr.se/wp-content/uploads/2020/08/Digital-LGRM-Info-Pack-2020-21.pdf",
+      "scope": "ISGR school in Göteborg, 2020/21 information pack",
+      "evidence": "15-19 februari (vecka 7): Sportlov"
+    }
+  },
+  {
+    "year": 2022,
+    "source_url": "https://www.skolporten.se/app/uploads/2021/06/lasarstider-21-22.pdf",
+    "pdf_sha256": "070785795233d2677b0e840520fdf11d65268f68715ca09036b1a9cd8db85c8a",
+    "printed_first_page": "                                                                                                                         Grundskolans läsårsti der 2021/ 2022\n\n\n\n\nPu b  li   ce r a d :    2  02  1-06 -08\nGru n dsk o lan s läsårstider 2  02  1 /2  02  2\n\n\nHär f i n n er d u  en  d etal j erad  samman stäl l n i n g av  gru n d sk o l an s l äsårsti d er p er l än  o ch  k o mmu n . Sk o l p o rten\nsaml ar  o  ch   p u b l i cerar  l äsårst i d ern a  årl i gen .   V  i   u p p d at erar  ef t er ",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                  17-  au g.              44           22-  d ec.          11-  j an .               8              15           14-  j u n i"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Gö tebo rgs stad                          18-  au g.               44           22-  d ec.            11-  j an .                 7               15           14-  j u n i"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2023,
+    "source_url": "https://www.skolporten.se/app/uploads/2022/07/lasarstider-22-23-new.pdf",
+    "pdf_sha256": "951919d3410ab27995df090bcaf336057139af75160d49f53547e960f26f925d",
+    "printed_first_page": "                                                                                                                        Grundskolans läsårsti der 2022/ 2023\n\n\n\n\nPu b  li   ce r a d :    2  02  2  -07 -2  2\nGru n dsk o lan s läsårstider 2  02  2  /2  02  3\n\nHär f i n n er d u  en  d etal j erad  samman stäl l n i n g av  gru n d sk o l an s l äsårsti d er p er l än  o ch  k o mmu n . Sk o l p o rten\nsaml ar  o  ch   p u b l i cerar  l äsårst i d ern a  årl i gen .   V  i   u p p d at erar  ef t ",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                  18-  au g.               44          22-  d ec.          11-  j an .                8              14           16-  j u n i"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Gö tebo rgs stad                         17-  au g.               44            22-  d ec.           10-  j an .                 7              15            13-  j u n i"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2024,
+    "source_url": "https://www.skolporten.se/app/uploads/2024/03/lasarstider-23-24-1.pdf",
+    "pdf_sha256": "ce93305cc90de9b5f1eb64ab09fe2a38876ad0680202e4e794d433386a32289c",
+    "printed_first_page": "                                                                                                                      Grundskolans läsårsti der 2022/ 2023\n\n\n\n\nPu b  li   ce r a d :    2  02  3  -04  -03\nGru n dsk o lan s läsårstider 2  02  3/2  02  4\n\nHär f i n n er d u  en  d etal j erad  samman stäl l n i n g av  gru n d sk o l an s l äsårsti d er p er l än  o ch  k o mmu n . Sk o l p o rten\nsaml ar  o  ch   p u b l i cerar  l äsårst i d ern a  årl i gen .   V  i   u p p d at erar  ef t er  h",
+    "city_rows": {
+      "Malmö": {
+        "page": 4,
+        "row": "Malmö                                17-  au g.             44          22-  d ec.         10-  j an .Vecka 8             Vecka 13             13-  j u n i"
+      },
+      "Göteborg": {
+        "page": 5,
+        "row": "Gö tebo rgs stad                       17-  au g.              44          22-  d ec.          09-  j an . Vecka 7             Vecka 14               14-  j u n i"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2025,
+    "source_url": "https://www.skolporten.se/app/uploads/2024/03/lasarstider_24_25-2.pdf",
+    "pdf_sha256": "a36d03f44a6557ec2b6f911d9d49eeb457e049b1ce808a2bd036e4b0ff3626a9",
+    "printed_first_page": "                                                                                                                Grundskolans läsårstider 2024/2025\n\n\n\n\nPublicerad: 2024-03-06\nGrundskolans läsårstider 2024/2025\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun.\nSkolporten samlar och publicerar läsårstiderna årligen. Vi uppdaterar efter hand med uppgifter från\nkommuner som ännu inte inkommit med sina läsårstider. Vill du lämna uppgifter för din kommun?\nKon",
+    "city_rows": {
+      "Malmö": {
+        "page": 5,
+        "row": "Malmö                             15 aug             44           20 dec             9 jan                  8                                 16          13 jun"
+      },
+      "Göteborg": {
+        "page": 6,
+        "row": "Göteborgs stad               12 aug             44         20-dec.            9 jan                   7                                             16          13 jun"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2026,
+    "source_url": "https://www.skolporten.se/app/uploads/2025/08/lasarstider_25_26v250811.pdf",
+    "pdf_sha256": "617100547bf2f38b22bef876e66b09ee7d22a0e57e603e501621251fe74da67f",
+    "printed_first_page": "                                                                                                                 Grundskolans läsårstider 2024/2025\n\n\n\n\nPublicerad: 2025-08-11\n\nGrundskolans läsårstider 2025/2026\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun.\nSkolporten samlar och publicerar läsårstiderna årligen. Vi uppdaterar efter hand med uppgifter från\nkommuner som ännu inte inkommit med sina läsårstider. Vill du lämna uppgifter för din kommun?\nK",
+    "city_rows": {
+      "Malmö": {
+        "page": 5,
+        "row": "Malmö                             14 aug                44         19 dec             9 jan                    8                 14                                     12 jun"
+      },
+      "Göteborg": {
+        "page": 6,
+        "row": "Göteborgs stad               18 aug                44         19 dec             8 jan                    7                 15                                               12 jun"
+      }
+    },
+    "fallback": null
+  },
+  {
+    "year": 2027,
+    "source_url": "https://www.skolporten.se/app/uploads/2026/03/lasarstider_26_27-20mars.pdf",
+    "pdf_sha256": "7b78d54721d6cd5941bbd34dde38aad07610dda5a16e093090a93a1c135c84a7",
+    "printed_first_page": "                                                                                                                Grundskolans läsårstider 2026/2027\n\n\n\n\nPublicerad: 2026-03-20\n\nGrundskolans läsårstider 2026/2027\n\n\nHär finner du en detaljerad sammanställning av grundskolans läsårstider per län och kommun.\nSkolporten samlar och publicerar läsårstiderna årligen. Vi uppdaterar efter hand med uppgifter från\nkommuner som ännu inte inkommit med sina läsårstider. Vill du lämna uppgifter för din kommun?\nK",
+    "city_rows": {
+      "Malmö": {
+        "page": 5,
+        "row": "Malmö                              17 aug                44            22 dec           11 jan                    8                 12                                   11 jun"
+      },
+      "Göteborg": {
+        "page": 6,
+        "row": "Göteborgs stad               17 aug                44         18 dec           11 jan                    7                 13                                             10 jun"
+      }
+    },
+    "fallback": null
+  }
+]

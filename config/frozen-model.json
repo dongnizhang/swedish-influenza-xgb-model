@@ -1,0 +1,76 @@
+{
+  "schema": "zhang-xgb-full22-portable-v1",
+  "freeze_date": "2026-11-01",
+  "frozen_at_utc": "2026-11-01T21:55:25.858254+00:00",
+  "first_prospective_reference": "2026-11-08",
+  "last_prospective_reference": "2027-05-23",
+  "feature_contract": {
+    "names": [
+      "log1p_cases_lag0",
+      "log1p_cases_lag1",
+      "log1p_cases_lag2",
+      "log1p_cases_lag3",
+      "log1p_mean3",
+      "log_growth_latest",
+      "log_growth_previous",
+      "target_season_sin",
+      "target_season_cos",
+      "region_SE",
+      "region_SE_M",
+      "region_SE_O",
+      "origin_sportlov_proxy",
+      "target_sportlov_proxy",
+      "origin_christmas_new_year_break_fraction",
+      "target_christmas_new_year_break_fraction",
+      "origin_weeks_until_christmas_break",
+      "origin_weeks_since_christmas_break",
+      "target_weeks_until_christmas_break",
+      "target_weeks_since_christmas_break",
+      "target_pandemic_transition_2020_2022",
+      "target_season_2022_23_onward"
+    ],
+    "christmas_distance_cap": 8,
+    "christmas_coverage": [
+      "2015-07-05",
+      "2027-06-27"
+    ],
+    "era_transition_start": "2020-03-15",
+    "era_later_start": "2022-07-31",
+    "excluded_case_weeks": [
+      "2020-07-26",
+      "2021-07-25"
+    ],
+    "sportlov": "Two origin/target binary proxies; national ISO weeks 7-10, Malm\u00f6 for SE-M, G\u00f6teborg for SE-O; no pupil/population weights",
+    "christmas": "Origin/target weekday fractions plus four origin/target weeks-until/since features; national Dec24-Jan6; reviewed city term gaps",
+    "training": "Four direct horizon models pooling three locations; expanding history, raw-count Poisson labels; latest-count log offset in train and prediction; four consecutive recent case weeks"
+  },
+  "config": {
+    "num_boost_round": 200,
+    "learning_rate": 0.05,
+    "max_depth": 3,
+    "reg_lambda": 20.0,
+    "min_child_weight": 1.0,
+    "seed": 123,
+    "min_training_rows_per_region": 52,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8
+  },
+  "selected_candidate": "f05",
+  "validation_mae_ratio": 0.9980334485918085,
+  "validation_mae_reduction_percent": 0.19665514081914637,
+  "validation_seasons": [
+    "2022-2023",
+    "2023-2024",
+    "2024-2025"
+  ],
+  "manifest_path": "config/freeze-manifest.json",
+  "search_specification_sha256": "6b483bd66f3578c647ba89399bce83aeed445f42783bfacb57209a8745525fed",
+  "no_2025_2026_or_2026_2027_outcomes_used_for_this_search": true,
+  "weekly_refitting_allowed": true,
+  "model_weights_frozen": false,
+  "prospective_policy": "Archive forecasts issued on time for reference dates >=2026-11-08; never regenerate past forecasts for evaluation; score later-released outcomes only",
+  "calendar_valid_through": "2027-06-27",
+  "development_limitations": "Earlier validation seasons and feature design have already been explored; revised history is not real-time vintage data. 2025/26 and early 2026/27 were previously examined; only future issued forecasts will be prospective.",
+  "original_freeze_sha256": "39a6a36f2bfa16198aa9656c527455ed5111099f0e7ea2780127b2a060f15852",
+  "packaging_note": "Standalone consolidation only; frozen scientific recipe and evaluation dates unchanged. Exact 396-forecast equivalence is required before retiring old sources."
+}

@@ -1,0 +1,17 @@
+{
+  "generated_on": "2026-11-01",
+  "records": 36,
+  "coverage_start": "2015-07-05",
+  "coverage_end": "2027-06-27",
+  "feature": "Number of Monday-Friday dates in the selected break divided by five",
+  "national_proxy": "December 24-January 6, inclusive; a model definition",
+  "regional_proxy": "Malm\u00f6 / G\u00f6teborg term gaps, not complete county closure records",
+  "source_retrieved_on": "2026-11-01",
+  "calendar_sha256": "86527112b612fd1416ddd1f4f2bf62c51e8fe0830ec54412626aed7e0cc1be83",
+  "source_sha256": {
+    "extraction-audit.json": "52ea7a6ede4859665eccb55dc324bb9322ebec2d22715140607cc0dfebc20c62",
+    "sources.json": "e2cb7be25f5e1ee41745042475527088488ac9e79a8fcf3c7c0806e83ef44f24",
+    "build_christmas.py": "58ff8029291e8b195e8cdd21d43e7bc14de631fe2e16f6c899b2c9c1ac89f703"
+  },
+  "limitation": "Published calendar reconstruction; original revision vintages and extra school study days are not fully known"
+}

@@ -1,0 +1,19 @@
+{
+  "schema": "zhang-xgb-portable-freeze-v1",
+  "frozen_model_sha256": "085d47467d96544d42803755c5105f880afc2f441808abfe5ca0dec494028c08",
+  "original_freeze_sha256": "39a6a36f2bfa16198aa9656c527455ed5111099f0e7ea2780127b2a060f15852",
+  "source_sha256": {
+    "model.py": "8bb961aef909a4e3dd77710d6151a8e788a8afdade7a5a31e50c7e9cb80acf0f",
+    "case_features.py": "1e547b673b27e5d6389e5b295364175083748d396c51e2f002c5163e8eabb50d",
+    "sportlov_features.py": "7ade1ad212298ab785007087c9f43aefe896c3274ba2c8f08bb42cd48a33255e",
+    "christmas_features.py": "8a46c0e5e6284b478e1a19ca33915f4475838ede9dfcedba6769d101da032c53",
+    "calendar_context_features.py": "1a3553ed09d716527c0d66153178fd429a89acab6c6a57b5ed06d6fe42ca23b3",
+    "data/calendars/sportlov-proxies.csv": "9ea8846e89952291325cee2d11395bbc6f524db8f30bf585052f540885918927",
+    "data/calendars/christmas-new-year-breaks.csv": "86527112b612fd1416ddd1f4f2bf62c51e8fe0830ec54412626aed7e0cc1be83"
+  },
+  "software": {
+    "numpy": "2.5.4",
+    "xgboost": "3.4.1"
+  },
+  "purpose": "Path-only consolidation; parameters and features remain the 2026-11-01 frozen recipe"
+}

@@ -1,0 +1,276 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{hyperref}
+\hypersetup{hidelinks,pdftitle={Feature definitions for zhang-xgb}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\usepackage{graphicx}
+\title{Feature definitions for the \texttt{zhang-xgb} model}
+\author{Dongni Zhang}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+The model forecasts weekly reported influenza cases for Sweden (\texttt{SE}), Region Sk{\aa}ne (\texttt{SE-M}), and Region V{\"a}stra G{\"o}taland (\texttt{SE-O}). Its 22 features describe recent case activity, annual seasonality, location, school holidays, and calendar era. Each of the four forecast horizons has its own XGBoost model, fitted using pooled examples from the three locations.
+
+\section*{Notation}
+
+Let $l$ denote the location and $r$ the forecast reference Sunday. The latest observed week ends on Sunday $o=r-\Delta$. For Hub horizon $h$, the target week ends on:
+$$
+q_h=r+h=o+(h+1),
+\qquad h\in\{0,1,2,3\}.
+$$
+Horizon zero therefore predicts one week beyond the latest observed case week. Write $y_{l,t}$ for the reported case count in the week ending on Sunday $t$. All logarithms are natural logarithms, and $\mathbf{1}_{A}$ denotes the binary indicator (=1 if condition $A$ holds and 0 otherwise).
+
+Case features use the forecast location's own observations. Calendar features are evaluated at the origin week, the target week, or both, as specified below. The same feature definitions apply during training and prediction.
+
+The Poisson model uses the latest case count as a starting level:
+$$
+b_{l,o}=\max(y_{l,o},1),\qquad
+\widehat\mu_{l,o,h}=b_{l,o}\exp\!\left(F_h(x_{l,o,h})\right).
+$$
+Here $F_h$ is the sum of the fitted trees for horizon $h$, and $x_{l,o,h}$ is the feature vector defined in the following sections. The implementation supplies $\log(b_{l,o})$ as \texttt{base\_margin} during training and prediction. The floor of one keeps the offset defined after a zero-count week.
+
+\section{Latest weekly case count}
+
+\texttt{\detokenize{log1p_cases_lag0}}
+
+$$
+x_1=\log\left(1+y_{l,o}\right).
+$$
+
+The latest count gives the model the current level of reported influenza activity. The logarithm compresses differences between low and high counts, while adding one makes the feature defined when the count is zero. The raw latest count also supplies the starting level in the Poisson model.
+
+\section{Case count one week earlier}
+
+\texttt{\detokenize{log1p_cases_lag1}}
+
+$$
+x_2=\log\left(1+y_{l,o-1}\right).
+$$
+
+Together with the latest count, this describes the most recent weekly movement. The model can distinguish a high count reached after an increase from the same count reached after a decline.
+
+\section{Case count two weeks earlier}
+
+\texttt{\detokenize{log1p_cases_lag2}}
+
+$$
+x_3=\log\left(1+y_{l,o-2}\right).
+$$
+
+With three observed weeks, the model has context for whether the latest change follows an established rise or fall.
+
+\section{Case count three weeks earlier}
+
+\texttt{\detokenize{log1p_cases_lag3}}
+
+$$
+x_4=\log\left(1+y_{l,o-3}\right).
+$$
+
+The earliest lag extends the recent case history to four weeks. All four inputs must refer to consecutive calendar weeks; an example with a missing week is skipped.
+
+\section{Three-week average case count}
+
+\texttt{\detokenize{log1p_mean3}}
+
+$$
+\bar y_{l,o}=\frac{y_{l,o}+y_{l,o-}+y_{l,o-2}}{3},
+\qquad x_5=\log\left(1+\bar y_{l,o}\right).
+$$
+
+The mean summarizes the recent case level with less dependence on a single weekly observation. Counts are averaged first, then transformed with the logarithm.
+
+\section{Latest weekly log change}
+
+\texttt{\detokenize{log_growth_latest}}
+
+$$
+x_6=x_1-x_2
+=\log\left(\frac{1+y_{l,o}}{1+y_{l,o-1}}\right).
+$$
+
+A positive value means cases increased in the latest week; a negative value means they decreased. The log ratio expresses change relative to the previous level.
+
+\section{Previous weekly log change}
+
+\texttt{\detokenize{log_growth_previous}}
+
+$$
+x_7=x_2-x_3
+=\log\left(\frac{1+y_{l,o-1}}{1+y_{l,o-2}}\right).
+$$
+
+Comparing this with the latest log change gives the model information about whether recent growth is speeding up or slowing down. For example, positive values for both features describe two consecutive weekly increases.
+
+\section{Annual seasonal sine}
+
+\texttt{\detokenize{target_season_sin}}
+
+Let $d(q_h)$ be the target date's day of year, starting at one, and let $D(q_h)$ be 365 or 366 according to that calendar year. Define:
+
+$$
+\phi(q_h)=2\pi\frac{d(q_h)-1}{D(q_h)},
+\qquad x_8=\sin\left(\phi(q_h)\right).
+$$
+
+The annual phase gives the trees seasonal context for the target week alongside the recent case trajectory.
+
+\section{Annual seasonal cosine}
+
+\texttt{\detokenize{target_season_cos}}
+
+$$
+x_9=\cos\left(\phi(q_h)\right).
+$$
+
+The sine and cosine together identify a position on the annual cycle. Dates around the turn of the year have nearby coordinates, so late December and early January remain close in this representation.
+
+\begin{figure}[h]
+    \centering
+    \includegraphics[width=.9\linewidth]{annual-seasonal-features-2026.png}
+    \caption{Annual seasonal sine and cosine for year 2026}
+    \label{fig:annual_seasonal}
+\end{figure}
+
+\section{Sweden indicator}
+
+\texttt{\detokenize{region_SE}}
+
+$$
+x_{10}=\mathbf{1}_{l=\mathrm{SE}}.
+$$
+
+The indicator is one for the whole country and zero for the other regions. It lets a model trained on pooled data learn a different response for national forecasts.
+
+\section{Sk{\aa}ne indicator}
+
+\texttt{\detokenize{region_SE_M}}
+
+$$
+x_{11}=\mathbf{1}_{l=\text{SE-M}}.
+$$
+
+Sk{\aa}ne examples and forecasts have a value of one for this indicator. The trees can use it to learn regional differences in how recent cases and calendar features relate to the target count.
+
+\section{V{\"a}stra G{\"o}taland indicator}
+
+\texttt{\detokenize{region_SE_O}}
+
+$$
+x_{12}=\mathbf{1}_{l=\text{SE-O}}.
+$$
+
+V{\"a}stra G{\"o}taland examples and forecasts have a value of one for this indicator.
+
+\section{Sportlov in the latest observed week}
+
+\texttt{\detokenize{origin_sportlov_proxy}}
+
+Let $\mathcal S_l$ contain the Sunday labels of the sportlov weeks for location $l$.
+
+$$
+x_{13}=\mathbf{1}_{o\in\mathcal S_l}.
+$$
+
+The origin flag records whether the latest case observation falls in a sportlov week. The calendar uses Malm{\"o} as the Sk{\aa}ne proxy, G{\"o}teborg as the V{\"a}stra G{\"o}taland proxy, and ISO weeks 7 to 10 as the national proxy. Each flagged week has equal weight.
+
+\section{Sportlov in the target week}
+
+\texttt{\detokenize{target_sportlov_proxy}}
+
+$$
+x_{14}=\mathbf{1}_{q_h\in\mathcal S_l}.
+$$
+
+The target flag records whether the week being predicted falls in sportlov. So these two flags indicate whether sportlov falls in the latest observed week, the target week, or both.
+
+\section{Christmas and New Year break fraction in the latest observed week}
+
+\texttt{\detokenize{origin_christmas_new_year_break_fraction}}
+
+Let $\mathcal B_l$ contain all dates within the location's Christmas and New Year breaks. For a Sunday week label $t$, define the weekday break fraction:
+
+$$
+C_l(t)=\frac{1}{5}\sum_{j=0}^{4}
+\mathbf{1}\{t-6\text{ days}+j\text{ days}\in\mathcal B_l\},
+\qquad x_{15}=C_l(o).
+$$
+
+The sum covers Monday to Friday of that week. A value of zero means none of those weekdays is on break; one means all five are. Three weekdays on break give a value of $3/5=0.6$.
+
+For Sk{\aa}ne and V{\"a}stra G{\"o}taland, the break runs from the day after the last autumn term day to the day before the first spring term day in the proxy city. Sweden uses 24 December through 6 January. These fractions describe calendar coverage with equal weight for each weekday.
+
+\section{Christmas and New Year break fraction in the target week}
+
+\texttt{\detokenize{target_christmas_new_year_break_fraction}}
+
+$$
+x_{16}=C_l(q_h).
+$$
+
+The target fraction describes how much of the forecast week's Monday to Friday period falls within the break. The pair of fractions lets the model learn different adjustments when the latest observation and the target have different holiday coverage.
+
+\section{Weeks until Christmas break at the origin}
+
+\texttt{\detokenize{origin_weeks_until_christmas_break}}
+
+The origin is the latest week for which we already know the case count. This feature $x_{17}$ tells the model how many weeks away the next Christmas and New Year break is, counting from that observed week.
+
+For example, a value of 2 means the latest observed case week is two weeks before the first break week.
+
+All four timing features use Monday-to-Sunday weeks. Any week containing at least one day of the break counts as a break week. The value is 0 if the week being described is a break week. Values are capped at 8, meaning eight or more weeks before or after the break. The value is also 8 if the next or previous break needed for the count falls outside the calendar.
+
+\section{Weeks since Christmas break at the origin}
+
+\texttt{\detokenize{origin_weeks_since_christmas_break}}
+
+This feature $x_{18}$ counts how many weeks have passed since the last break week, measured at the latest week with a known case count.
+
+A value of 1 means the latest case observation is from the first week after the break. A value of 2 means it is from the second week after the break. This gives the model context for case counts recorded soon after the holiday.
+
+\section{Weeks until Christmas break at the target}
+
+\texttt{\detokenize{target_weeks_until_christmas_break}}
+
+The target is the week whose case count we are predicting. This feature $x_{19}$ counts how many weeks away the next break is from that target week.
+
+For example, if the predicted week is one week before the first break week, the value is 1. Each forecast horizon has its own target week, so the values can differ even when the observed case inputs are the same.
+
+\section{Weeks since Christmas break at the target}
+
+\texttt{\detokenize{target_weeks_since_christmas_break}}
+
+This feature $x_{20}$ counts how many weeks have passed since the last break week, measured at the week being predicted.
+
+If the target is the first week after the break, the value is 1. If it is the second week after the break, the value is 2. It tells the model where the predicted week falls in the period after the holiday.
+
+The Christmas calendar covers weeks ending from 5 July 2015 through 27 June 2027.
+
+
+\section{Pandemic transition era}
+
+\texttt{\detokenize{target_pandemic_transition_2020_2022}}
+
+$$
+x_{21}=\mathbf{1}\{\text{15 March 2020}\leq q_h<\text{31 July 2022}\}.
+$$
+
+The transition indicator identifies target weeks in the model's pandemic transition period. It allows the fitted relationship between recent cases and future counts to vary in that period. Note that 2020/21 season, from 26 July 2020 through 25 July 2021, is excluded when constructing training examples.
+
+\section{Era from the 2022/23 season onward}
+
+\texttt{\detokenize{target_season_2022_23_onward}}
+
+$$
+x_{22}=\mathbf{1}\{q_h\geq\text{31 July 2022}\}.
+$$
+
+The two era features encode three periods: $(0,0)$ before 15 March 2020, $(1,0)$ during the transition period, and $(0,1)$ from 31 July 2022 onward. The 2022/23 season starts on that date in the model's calendar. This encoding gives the trees access to period-specific relationships while retaining the eligible history from 2015 onward.
+
+\end{document}
